@@ -80,11 +80,17 @@ python scripts/predict.py --weights runs/detect/safework-yolo11s/weights/best.pt
 - Model framework: Ultralytics YOLO11. Ultralytics is AGPL-3.0 licensed;
   commercial deployment requires reviewing that licence.
 
+## Results
+
+Fine-tuned YOLO11s, evaluated on the untouched leakage-free test split
+(414 images): **precision 0.8999, recall 0.7275, mAP@50 0.8007,
+mAP@50-95 0.5679**. Full details in `results/RESULTS.md`.
+
 ## Roadmap
 
 - [x] Phase 1: Project scaffold, dataset pipeline, training and evaluation code
 - [x] Phase 2: Dataset download, inspection and clean train/val/test split
-- [ ] Phase 3: Fine-tune YOLO11s and record baseline results
+- [x] Phase 3: Fine-tune YOLO11s and record baseline results
 - [x] Phase 4: Image, video and webcam inference with violation logic
 - [x] Phase 5: Tracking and danger-zone monitoring
 - [x] Phase 6: API, dashboard, violation history and analytics
