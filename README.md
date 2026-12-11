@@ -1,0 +1,95 @@
+# SafeWork AI
+
+**Real-time construction worker safety monitoring using Computer Vision.**
+
+SafeWork AI detects workers and personal protective equipment (PPE) in images,
+video and webcam streams. It flags missing hard hats, safety vests and masks,
+supports danger-zone monitoring, and records violations for a safety dashboard.
+
+Built for Introduction to Computer Vision (AIC341) at COMSATS University
+Islamabad, Attock Campus, and designed as a portfolio-grade, FYP-style system.
+
+## Problem
+
+Manual safety monitoring on construction sites and in factories is slow and
+inconsistent. A supervisor cannot watch every worker and every camera at the
+same time. SafeWork AI automates the first level of PPE compliance checking so
+that safety officers can respond to violations faster.
+
+## Approach
+
+1. Start from a pretrained Ultralytics YOLO11 model.
+2. Fine-tune it on the Construction Site Safety dataset (Roboflow Universe,
+   CC BY 4.0): 2,801 annotated images, 10 classes.
+3. Add tracking, danger-zone rules and violation logic on top of detections.
+4. Serve the system through an API and dashboard with violation history and
+   analytics.
+5. Evaluate honestly: precision, recall, mAP@50, mAP@50-95, per-class
+   results, false alerts and inference speed, with failure cases documented.
+
+### Classes
+
+`Hardhat`, `NO-Hardhat`, `Safety Vest`, `NO-Safety Vest`, `Mask`, `NO-Mask`,
+`Person`, `Safety Cone`, `machinery`, `vehicle`
+
+## Repository structure
+
+```text
+safework-ai/
+├── docs/            Project plan, dataset card and evaluation notes
+├── notebooks/       Training notebook for Google Colab
+├── results/         Metrics and result summaries (no raw dataset)
+├── scripts/         Dataset download, inspection, training, evaluation, prediction
+├── src/safework/    Compliance and danger-zone logic
+└── tests/           Unit tests for the compliance logic
+```
+
+## Quick start
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+# 1. Download the dataset (needs a free Roboflow API key)
+export ROBOFLOW_API_KEY="your_key_here"
+python scripts/download_dataset.py
+
+# 2. Inspect the dataset before training
+python scripts/inspect_dataset.py --data data/construction-site-safety/data.yaml
+
+# 3. Fine-tune the pretrained model
+python scripts/train.py --data data/construction-site-safety/data.yaml
+
+# 4. Evaluate the trained model
+python scripts/evaluate.py --weights runs/detect/safework-yolo11s/weights/best.pt \
+    --data data/construction-site-safety/data.yaml
+
+# 5. Run prediction on an image, video or webcam
+python scripts/predict.py --weights runs/detect/safework-yolo11s/weights/best.pt \
+    --source path/to/video.mp4
+```
+
+## Dataset and licences
+
+- Dataset: Construction Site Safety, Roboflow Universe Projects,
+  https://universe.roboflow.com/roboflow-universe-projects/construction-site-safety
+  (CC BY 4.0, attribution required). The raw dataset is not committed to this
+  repository; `scripts/download_dataset.py` fetches it.
+- Model framework: Ultralytics YOLO11. Ultralytics is AGPL-3.0 licensed;
+  commercial deployment requires reviewing that licence.
+
+## Roadmap
+
+- [x] Phase 1: Project scaffold, dataset pipeline, training and evaluation code
+- [ ] Phase 2: Dataset download, inspection and clean train/val/test split
+- [ ] Phase 3: Fine-tune YOLO11s and record baseline results
+- [ ] Phase 4: Image, video and webcam inference with violation logic
+- [ ] Phase 5: Tracking and danger-zone monitoring
+- [ ] Phase 6: API, dashboard, violation history and analytics
+- [ ] Phase 7: Final evaluation, failure analysis, report and demo
+
+## Author
+
+Abdul Basit, BS Computer Science, COMSATS University Islamabad, Attock Campus.
+GitHub: https://github.com/AbdulBasiTcs1

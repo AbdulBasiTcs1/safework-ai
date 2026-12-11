@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Secrets
+.env
+*.key
+
+# Dataset and training output (downloaded/generated, not committed)
+data/
+runs/
+*.pt
+*.onnx
+*.engine
+
+# Media and local files
+*.mp4
+*.avi
+*.mov
+.DS_Store
