@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SafeWork AI Dashboard</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #0b1220; color: #e8eef7; }
+  header { padding: 24px 32px; background: #111a2e; border-bottom: 3px solid #f59e0b; }
+  h1 { margin: 0; font-size: 28px; } h1 span { color: #f59e0b; }
+  main { padding: 24px 32px; display: grid; gap: 20px; max-width: 1100px; margin: 0 auto; }
+  .card { background: #111a2e; border: 1px solid #22304d; border-radius: 14px; padding: 20px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+  .stat b { display: block; font-size: 34px; color: #f59e0b; }
+  button { background: #f59e0b; border: 0; padding: 10px 18px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+  table { width: 100%; border-collapse: collapse; } td, th { padding: 8px; border-bottom: 1px solid #22304d; text-align: left; }
+  .alert { color: #fca5a5; font-weight: 700; } .ok { color: #86efac; font-weight: 700; }
+  img.evidence { max-width: 100%; border-radius: 10px; margin-top: 12px; }
+</style>
+</head>
+<body>
+<header><h1>SafeWork <span>AI</span></h1><p>Construction worker PPE safety monitoring</p></header>
+<main>
+  <section class="card">
+    <h2>Check an image</h2>
+    <input type="file" id="image" accept="image/*">
+    <button onclick="detect()">Run detection</button>
+    <div id="result"></div>
+  </section>
+  <section class="stats" id="stats"></section>
+  <section class="card">
+    <h2>Recent violations</h2>
+    <table><thead><tr><th>Time (UTC)</th><th>Violation</th><th>Confidence</th><th>Source</th></tr></thead>
+    <tbody id="history"></tbody></table>
+  </section>
+</main>
+<script>
+async function refresh() {
+  const stats = await (await fetch('/api/stats')).json();
+  const labels = {missing_hardhat:'Missing hard hat', missing_safety_vest:'Missing safety vest', missing_mask:'Missing mask'};
+  document.getElementById('stats').innerHTML = Object.keys(labels).map(k =>
+    `<div class="card stat"><b>${stats.counts_by_type[k] || 0}</b>${labels[k]}</div>`).join('');
+  const data = await (await fetch('/api/violations')).json();
+  document.getElementById('history').innerHTML = data.violations.map(v =>
+    `<tr><td>${v.created_at}</td><td class="alert">${labels[v.type] || v.type}</td><td>${(v.confidence*100).toFixed(1)}%</td><td>${v.source}</td></tr>`).join('')
+    || '<tr><td colspan="4">No violations recorded yet.</td></tr>';
+}
+async function detect() {
+  const input = document.getElementById('image');
+  if (!input.files.length) return;
+  const form = new FormData(); form.append('file', input.files[0]);
+  const result = document.getElementById('result');
+  result.textContent = 'Detecting...';
+  const response = await fetch('/api/detect', {method:'POST', body:form});
+  const data = await response.json();
+  if (!response.ok) { result.innerHTML = `<p class="alert">${data.detail}</p>`; return; }
+  result.innerHTML = data.violations.length
+    ? `<p class="alert">${data.violations.length} violation(s) found and recorded.</p>` +
+      (data.evidence ? `<img class="evidence" src="/api/evidence/${data.evidence}">` : '')
+    : '<p class="ok">No PPE violations found.</p>';
+  refresh();
+}
+refresh();
+</script>
+</body>
+</html>

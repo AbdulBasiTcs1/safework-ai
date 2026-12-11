@@ -2,3 +2,6 @@ ultralytics>=8.3
 roboflow>=1.1
 opencv-python>=4.10
 pyyaml>=6.0
+fastapi>=0.115
+uvicorn>=0.32
+python-multipart>=0.0.12

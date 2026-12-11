@@ -39,6 +39,7 @@ safework-ai/
 ├── docs/            Project plan, dataset card and evaluation notes
 ├── notebooks/       Training notebook for Google Colab
 ├── results/         Metrics and result summaries (no raw dataset)
+├── app/             FastAPI dashboard and API
 ├── scripts/         Dataset download, inspection, training, evaluation, prediction
 ├── src/safework/    Compliance and danger-zone logic
 └── tests/           Unit tests for the compliance logic
@@ -84,9 +85,9 @@ python scripts/predict.py --weights runs/detect/safework-yolo11s/weights/best.pt
 - [x] Phase 1: Project scaffold, dataset pipeline, training and evaluation code
 - [x] Phase 2: Dataset download, inspection and clean train/val/test split
 - [ ] Phase 3: Fine-tune YOLO11s and record baseline results
-- [ ] Phase 4: Image, video and webcam inference with violation logic
-- [ ] Phase 5: Tracking and danger-zone monitoring
-- [ ] Phase 6: API, dashboard, violation history and analytics
+- [x] Phase 4: Image, video and webcam inference with violation logic
+- [x] Phase 5: Tracking and danger-zone monitoring
+- [x] Phase 6: API, dashboard, violation history and analytics
 - [ ] Phase 7: Final evaluation, failure analysis, report and demo
 
 ## Author
