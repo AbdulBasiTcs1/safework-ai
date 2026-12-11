@@ -51,19 +51,19 @@ python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
-# 1. Download the dataset (needs a free Roboflow API key)
-export ROBOFLOW_API_KEY="your_key_here"
+# 1. Download the dataset (public Kaggle mirror, no account needed)
 python scripts/download_dataset.py
 
-# 2. Inspect the dataset before training
-python scripts/inspect_dataset.py --data data/construction-site-safety/data.yaml
+# 2. Build the leakage-free grouped split (see docs/DATASET.md)
+python scripts/prepare_dataset.py
+python scripts/inspect_dataset.py --data data/safework-clean/data.yaml
 
 # 3. Fine-tune the pretrained model
-python scripts/train.py --data data/construction-site-safety/data.yaml
+python scripts/train.py --data data/safework-clean/data.yaml
 
 # 4. Evaluate the trained model
 python scripts/evaluate.py --weights runs/detect/safework-yolo11s/weights/best.pt \
-    --data data/construction-site-safety/data.yaml
+    --data data/safework-clean/data.yaml
 
 # 5. Run prediction on an image, video or webcam
 python scripts/predict.py --weights runs/detect/safework-yolo11s/weights/best.pt \
@@ -82,7 +82,7 @@ python scripts/predict.py --weights runs/detect/safework-yolo11s/weights/best.pt
 ## Roadmap
 
 - [x] Phase 1: Project scaffold, dataset pipeline, training and evaluation code
-- [ ] Phase 2: Dataset download, inspection and clean train/val/test split
+- [x] Phase 2: Dataset download, inspection and clean train/val/test split
 - [ ] Phase 3: Fine-tune YOLO11s and record baseline results
 - [ ] Phase 4: Image, video and webcam inference with violation logic
 - [ ] Phase 5: Tracking and danger-zone monitoring
