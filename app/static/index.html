@@ -13,26 +13,26 @@ background:
  linear-gradient(160deg,#0a1622,#0d1b29 55%,#08131e);
 background-size:120px 120px,120px 120px,24px 24px,24px 24px,100% 100%,100% 100%}
 a{color:inherit;text-decoration:none}
-.shell{max-width:1520px;margin:auto;padding:22px 26px 70px}
-.topbar{display:flex;align-items:center;gap:20px;flex-wrap:wrap;background:rgba(13,20,28,.92);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:16px 22px;box-shadow:0 18px 44px rgba(0,0,0,.45)}
-.shield{width:54px;height:54px;border:3px solid #facc15;border-radius:10px 10px 22px 22px;display:grid;place-items:center;font-size:26px;color:#facc15;background:rgba(250,204,21,.08)}
-.topbar h1{margin:0;font-size:38px;letter-spacing:-.02em}
+.shell{max-width:1380px;margin:auto;padding:16px 18px 64px}
+.topbar{display:flex;align-items:center;gap:20px;flex-wrap:wrap;background:rgba(13,20,28,.92);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 18px;box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.shield{width:44px;height:44px;border:3px solid #facc15;border-radius:10px 10px 22px 22px;display:grid;place-items:center;font-size:26px;color:#facc15;background:rgba(250,204,21,.08)}
+.topbar h1{margin:0;font-size:30px;letter-spacing:-.02em}
 .live{color:#fecaca;border:1px solid rgba(248,113,113,.6);background:rgba(127,29,29,.45);border-radius:999px;padding:7px 14px;font-weight:900}
 .env{color:#fde68a;font-family:ui-monospace,Consolas,monospace;font-size:14px;font-weight:700}
 .clock{margin-left:auto;color:#fde68a;font-family:ui-monospace,Consolas,monospace;font-weight:700}
-.grid{display:grid;grid-template-columns:86px 1fr 360px;gap:18px;margin-top:18px;align-items:start}
+.grid{display:grid;grid-template-columns:74px 1fr 330px;gap:14px;margin-top:14px;align-items:start}
 .rail{background:rgba(10,16,24,.94);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px 10px;display:grid;gap:14px;justify-items:center;position:sticky;top:18px}
-.rail a{width:58px;height:58px;border-radius:13px;display:grid;place-items:center;font-size:24px;color:#cbd5e1}
+.rail a{width:50px;height:50px;border-radius:13px;display:grid;place-items:center;font-size:24px;color:#cbd5e1}
 .rail a.active{background:#facc15;color:#111827;box-shadow:0 10px 26px rgba(250,204,21,.35)}
 .rail small{color:#94a3b8;font-family:ui-monospace,monospace}
-.panel{background:rgba(12,19,27,.94);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:18px;box-shadow:0 20px 48px rgba(0,0,0,.42)}
+.panel{background:rgba(12,19,27,.94);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px;box-shadow:0 20px 48px rgba(0,0,0,.42)}
 .panel h2{margin:0;font-size:17px;letter-spacing:.04em;text-transform:uppercase;color:#fde68a}
 .feedhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:13px}
 .rec{color:#bbf7d0;background:rgba(22,101,52,.55);border:1px solid rgba(74,222,128,.5);border-radius:6px;padding:4px 8px;font-size:11px;font-weight:900}
 .pills{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
 .pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:7px;padding:6px 10px;font-family:ui-monospace,monospace;font-size:12px;font-weight:800}
-.feed{position:relative;border-radius:12px;overflow:hidden;background:#020617;min-height:470px;border:1px solid rgba(250,204,21,.28)}
-.feed img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.feed{position:relative;border-radius:12px;overflow:hidden;background:#020617;height:430px;border:1px solid rgba(250,204,21,.28)}
+.feed img,.feed video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#020617}
 .feed .empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#cbd5e1;padding:30px;background:radial-gradient(600px 320px at 50% 40%,rgba(250,204,21,.14),transparent),linear-gradient(160deg,#0f2233,#07111c)}
 .feed .empty b{font-size:26px;color:#fff;display:block;margin-bottom:8px}
 .corner{position:absolute;width:34px;height:34px;border-color:#facc15;border-style:solid;z-index:3}
@@ -46,9 +46,9 @@ input[type=file]{display:none}
 .result{margin-top:12px;color:#cbd5e1;font-size:14px}
 .right{display:grid;gap:18px}
 .gauge{text-align:center}
-.ring{width:190px;height:190px;margin:16px auto 8px;border-radius:50%;display:grid;place-items:center;position:relative;background:conic-gradient(#facc15 0 94%,rgba(255,255,255,.12) 94%);box-shadow:0 0 36px rgba(250,204,21,.28)}
+.ring{width:152px;height:152px;margin:16px auto 8px;border-radius:50%;display:grid;place-items:center;position:relative;background:conic-gradient(#facc15 0 94%,rgba(255,255,255,.12) 94%);box-shadow:0 0 36px rgba(250,204,21,.28)}
 .ring:before{content:"";position:absolute;inset:13px;border-radius:50%;background:#0c131b;border:1px solid rgba(250,204,21,.25)}
-.ring b{position:relative;font-size:52px;color:#facc15}
+.ring b{position:relative;font-size:42px;color:#facc15}
 .gauge small{color:#86efac;font-family:ui-monospace,monospace;font-weight:800}
 .bar{margin-top:15px}.bar div{display:flex;justify-content:space-between;font-weight:800}.bar b{color:#facc15}
 .track{height:9px;background:rgba(255,255,255,.13);border-radius:99px;margin-top:7px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#eab308,#facc15);border-radius:99px}
@@ -89,6 +89,7 @@ td{padding:12px;border-bottom:1px solid rgba(255,255,255,.09);color:#e2e8f0}
 <div class="feed" id="feed">
 <div class="empty" id="empty"><div><b>Upload a construction site photo</b>SafeWork AI detects workers and PPE, records violations and saves evidence.<br><br>Or start the webcam for live monitoring.</div></div>
 <img id="evidence" alt="Annotated detection evidence" style="display:none">
+<video id="cam" autoplay playsinline muted style="display:none"></video>
 <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span><div class="scan"></div>
 </div>
 <div class="feedfoot"><span>ZONE: EAST GATE · LIGHT: DAY · WEATHER: CLEAR</span><span id="tracking">TRACKING: READY</span></div>
@@ -182,15 +183,52 @@ $('file').addEventListener('change',async e=>{
  $('result').innerHTML=viols.length?`<b style="color:#fca5a5">${viols.length} violation(s) found:</b> `+viols.map(v=>`${label(v.type)} ${Math.round(v.confidence*1000)/10}%`).join(' · '):'<b style="color:#86efac">No PPE violations found.</b>';
  load();
 });
-let stream=null;
+let stream=null,camTimer=null;
+async function detectBlob(blob,name){
+ const fd=new FormData();fd.append('file',blob,name);
+ const t0=performance.now();
+ const res=await fetch('/api/detect',{method:'POST',body:fd});
+ const data=await res.json();
+ const ms=Math.round(performance.now()-t0);
+ const dets=data.detections||[],viols=data.violations||[];
+ $('objects').textContent='OBJECTS '+dets.length;
+ $('fps').textContent='FPS '+Math.max(1,Math.round(1000/Math.max(ms,1)))+' · LAT '+ms+'ms';
+ return {data,dets,viols,ms};
+}
 $('webcamBtn').onclick=async()=>{
- if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;$('webcamBtn').textContent='Start webcam';return;}
- try{stream=await navigator.mediaDevices.getUserMedia({video:true});
-  const video=document.createElement('video');video.srcObject=stream;video.autoplay=true;video.playsInline=true;
-  video.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover';
-  $('feed').appendChild(video);$('empty').style.display='none';$('webcamBtn').textContent='Stop webcam';
+ const video=$('cam');
+ if(stream){
+  clearInterval(camTimer);stream.getTracks().forEach(tr=>tr.stop());stream=null;
+  video.style.display='none';$('webcamBtn').textContent='Start webcam';
+  $('tracking').textContent='TRACKING: READY';$('result').textContent='Webcam stopped.';
+  return;
+ }
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280},height:{ideal:720}},audio:false});
+  video.srcObject=stream;video.style.display='block';
+  $('evidence').style.display='none';$('empty').style.display='none';
+  $('webcamBtn').textContent='Stop webcam';
   $('tracking').textContent='TRACKING: WEBCAM LIVE';
- }catch(err){$('result').textContent='Webcam permission was not granted in this browser.';}
+  $('result').textContent='Webcam live. Running detection every 2 seconds…';
+  const canvas=document.createElement('canvas');
+  const runFrame=async()=>{
+   if(!stream||video.readyState<2)return;
+   canvas.width=video.videoWidth||640;canvas.height=video.videoHeight||480;
+   canvas.getContext('2d').drawImage(video,0,0,canvas.width,canvas.height);
+   canvas.toBlob(async blob=>{
+    if(!blob||!stream)return;
+    try{
+     const {dets,viols}=await detectBlob(blob,'webcam-frame.jpg');
+     $('tracking').textContent='TRACKING: WEBCAM LIVE · '+dets.length+' OBJECTS';
+     $('result').innerHTML=viols.length?`<b style="color:#fca5a5">Live: ${viols.length} violation(s):</b> `+viols.map(v=>`${label(v.type)} ${Math.round(v.confidence*1000)/10}%`).join(' · '):'<b style="color:#86efac">Live: no PPE violations in this frame.</b>';
+     load();
+    }catch(e){$('result').textContent='Live detection error. Check the server is running.';}
+   },'image/jpeg',0.85);
+  };
+  video.onloadedmetadata=()=>{runFrame();camTimer=setInterval(runFrame,2000);};
+ }catch(err){
+  $('result').innerHTML='<b style="color:#fca5a5">Webcam could not start.</b> Allow camera permission in the browser address bar, close other apps using the camera, then try again. Browsers only allow webcam on localhost or HTTPS.';
+ }
 };
 load();
 </script></body></html>
