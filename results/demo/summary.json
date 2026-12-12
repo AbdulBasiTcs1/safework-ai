@@ -1,0 +1,173 @@
+[
+  {
+    "image": "demo-1.jpg",
+    "source_test_image": "003184_jpg.rf.028bc555473f5424473dac253d2e6de4.jpg",
+    "detections": 12,
+    "violations": [
+      {
+        "type": "missing_safety_vest",
+        "label": "NO-Safety Vest",
+        "confidence": 0.9072405099868774,
+        "box": [
+          172.0087890625,
+          82.65399932861328,
+          421.54119873046875,
+          267.4345703125
+        ]
+      },
+      {
+        "type": "missing_hardhat",
+        "label": "NO-Hardhat",
+        "confidence": 0.8618074655532837,
+        "box": [
+          273.4619140625,
+          0.0,
+          382.1513671875,
+          37.84344482421875
+        ]
+      },
+      {
+        "type": "missing_mask",
+        "label": "NO-Mask",
+        "confidence": 0.7835018038749695,
+        "box": [
+          270.71295166015625,
+          56.51984786987305,
+          368.83758544921875,
+          111.18568420410156
+        ]
+      },
+      {
+        "type": "missing_mask",
+        "label": "NO-Mask",
+        "confidence": 0.771912157535553,
+        "box": [
+          427.6624450683594,
+          296.04736328125,
+          640.0,
+          507.23681640625
+        ]
+      }
+    ]
+  },
+  {
+    "image": "demo-2.jpg",
+    "source_test_image": "003184_jpg.rf.e7b83a5faa2513c5d2201944e2b2bd17.jpg",
+    "detections": 8,
+    "violations": [
+      {
+        "type": "missing_safety_vest",
+        "label": "NO-Safety Vest",
+        "confidence": 0.8737181425094604,
+        "box": [
+          4.266937255859375,
+          0.0,
+          239.24386596679688,
+          179.94088745117188
+        ]
+      },
+      {
+        "type": "missing_safety_vest",
+        "label": "NO-Safety Vest",
+        "confidence": 0.791098415851593,
+        "box": [
+          313.27679443359375,
+          0.0,
+          381.1075439453125,
+          46.6566162109375
+        ]
+      }
+    ]
+  },
+  {
+    "image": "demo-3.jpg",
+    "source_test_image": "004763_jpg.rf.46484e6ca73caeaa9de45822cf1085a9.jpg",
+    "detections": 12,
+    "violations": [
+      {
+        "type": "missing_safety_vest",
+        "label": "NO-Safety Vest",
+        "confidence": 0.8722401857376099,
+        "box": [
+          346.09490966796875,
+          286.52801513671875,
+          502.8839111328125,
+          627.02978515625
+        ]
+      },
+      {
+        "type": "missing_safety_vest",
+        "label": "NO-Safety Vest",
+        "confidence": 0.8591999411582947,
+        "box": [
+          29.752288818359375,
+          380.04278564453125,
+          242.3387451171875,
+          640.0
+        ]
+      },
+      {
+        "type": "missing_safety_vest",
+        "label": "NO-Safety Vest",
+        "confidence": 0.8309214115142822,
+        "box": [
+          195.58578491210938,
+          365.35595703125,
+          297.71295166015625,
+          629.645263671875
+        ]
+      },
+      {
+        "type": "missing_mask",
+        "label": "NO-Mask",
+        "confidence": 0.8292648792266846,
+        "box": [
+          374.5137939453125,
+          214.2091064453125,
+          429.7117919921875,
+          288.11492919921875
+        ]
+      },
+      {
+        "type": "missing_mask",
+        "label": "NO-Mask",
+        "confidence": 0.8163085579872131,
+        "box": [
+          219.20547485351562,
+          275.79461669921875,
+          271.6076965332031,
+          344.31561279296875
+        ]
+      },
+      {
+        "type": "missing_mask",
+        "label": "NO-Mask",
+        "confidence": 0.5070908069610596,
+        "box": [
+          176.5718231201172,
+          273.38983154296875,
+          205.2296905517578,
+          383.82891845703125
+        ]
+      }
+    ]
+  },
+  {
+    "image": "demo-4.jpg",
+    "source_test_image": "1582_jpg.rf.484ffee7236baefd3d1e4434f99589b5.jpg",
+    "detections": 10,
+    "violations": [
+      {
+        "type": "missing_safety_vest",
+        "label": "NO-Safety Vest",
+        "confidence": 0.8602678775787354,
+        "box": [
+          339.3424072265625,
+          169.66859436035156,
+          640.0,
+          358.472900390625
+        ]
+      }
+    ]
+  }
+]

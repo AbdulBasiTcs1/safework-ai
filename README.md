@@ -84,7 +84,7 @@ python scripts/predict.py --weights runs/detect/safework-yolo11s/weights/best.pt
 
 Fine-tuned YOLO11s, evaluated on the untouched leakage-free test split
 (414 images): **precision 0.8999, recall 0.7275, mAP@50 0.8007,
-mAP@50-95 0.5679**. Full details in `results/RESULTS.md`.
+mAP@50-95 0.5679**. Full details in `results/RESULTS.md`. Trained weights: [GitHub Release v1.0.0](https://github.com/AbdulBasiTcs1/safework-ai/releases/tag/v1.0.0) (`best.pt`). Annotated demo outputs are in `results/demo/`.
 
 ## Roadmap
 
@@ -94,7 +94,7 @@ mAP@50-95 0.5679**. Full details in `results/RESULTS.md`.
 - [x] Phase 4: Image, video and webcam inference with violation logic
 - [x] Phase 5: Tracking and danger-zone monitoring
 - [x] Phase 6: API, dashboard, violation history and analytics
-- [ ] Phase 7: Final evaluation, failure analysis, report and demo
+- [x] Phase 7: Final evaluation, failure analysis, report and demo
 
 ## Author
 
