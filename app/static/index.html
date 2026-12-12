@@ -3,62 +3,189 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SafeWork AI Dashboard</title>
+<title>SafeWork AI · Safety Command Centre</title>
 <style>
-  body { font-family: system-ui, sans-serif; margin: 0; background: #0b1220; color: #e8eef7; }
-  header { padding: 24px 32px; background: #111a2e; border-bottom: 3px solid #f59e0b; }
-  h1 { margin: 0; font-size: 28px; } h1 span { color: #f59e0b; }
-  main { padding: 24px 32px; display: grid; gap: 20px; max-width: 1100px; margin: 0 auto; }
-  .card { background: #111a2e; border: 1px solid #22304d; border-radius: 14px; padding: 20px; }
-  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
-  .stat b { display: block; font-size: 34px; color: #f59e0b; }
-  button { background: #f59e0b; border: 0; padding: 10px 18px; border-radius: 8px; font-weight: 700; cursor: pointer; }
-  table { width: 100%; border-collapse: collapse; } td, th { padding: 8px; border-bottom: 1px solid #22304d; text-align: left; }
-  .alert { color: #fca5a5; font-weight: 700; } .ok { color: #86efac; font-weight: 700; }
-  img.evidence { max-width: 100%; border-radius: 10px; margin-top: 12px; }
+:root{--bg:#070d1a;--panel:#0e1729;--panel2:#111c31;--line:#1f2d47;--text:#e8eef7;--muted:#93a4bd;--amber:#f59e0b;--amber2:#fbbf24;--red:#f87171;--green:#34d399;--blue:#38bdf8;--radius:18px}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(1000px 500px at 80% -10%,#1e293b 0,transparent 60%),var(--bg);color:var(--text)}
+a{color:inherit;text-decoration:none}
+.layout{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+/* Sidebar */
+aside{background:linear-gradient(180deg,#0b1425,#08101f);border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh}
+.logo{display:flex;gap:12px;align-items:center}.logo-mark{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,var(--amber),#ea580c);display:grid;place-items:center;font-size:22px}
+.logo b{font-size:20px}.logo b span{color:var(--amber)}.logo small{display:block;color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+nav{display:grid;gap:6px}nav a{padding:11px 13px;border-radius:11px;color:var(--muted);font-weight:600;display:flex;gap:10px;align-items:center}
+nav a:hover{background:var(--panel2);color:var(--text)}nav a.active{background:linear-gradient(90deg,rgba(245,158,11,.18),transparent);color:var(--amber2);border-left:3px solid var(--amber)}
+.side-card{margin-top:auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:15px;font-size:13px;color:var(--muted)}
+.side-card b{color:var(--text)}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 5px rgba(52,211,153,.15);margin-right:7px}
+/* Main */
+main{padding:24px 28px 40px;max-width:1440px;width:100%;margin:0 auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+h1{margin:0;font-size:30px;letter-spacing:-.02em}.subtitle{color:var(--muted);margin-top:4px}
+.live{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.badge{border:1px solid var(--line);background:var(--panel);padding:9px 13px;border-radius:999px;font-weight:700;font-size:13px}
+.badge.live-on{color:#fecaca;border-color:#7f1d1d}.badge.live-on i{display:inline-block;width:8px;height:8px;background:var(--red);border-radius:50%;margin-right:7px;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.kpi{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:17px;position:relative;overflow:hidden}
+.kpi:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--amber)}
+.kpi.red:before{background:var(--red)}.kpi.blue:before{background:var(--blue)}.kpi.green:before{background:var(--green)}
+.kpi small{color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-size:11px;font-weight:800}
+.kpi b{display:block;font-size:36px;margin:6px 0 2px}.kpi span{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:16px;align-items:start}
+.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:19px}
+.card h2{margin:0 0 4px;font-size:18px}.card p{color:var(--muted);margin:0 0 14px;font-size:14px}
+.drop{border:2px dashed #334763;border-radius:16px;padding:22px;text-align:center;transition:.2s;background:rgba(56,189,248,.03)}
+.drop.drag{border-color:var(--amber);background:rgba(245,158,11,.08)}
+.drop input{display:none}.drop label{cursor:pointer;font-weight:800;color:var(--amber2)}
+.preview{margin-top:14px;display:none}.preview img{width:100%;border-radius:14px;border:1px solid var(--line);display:block}
+.btn{background:linear-gradient(135deg,var(--amber),#ea580c);color:#111827;border:0;border-radius:12px;padding:13px 18px;font-weight:900;cursor:pointer;width:100%;margin-top:14px;font-size:15px}
+.btn:disabled{opacity:.55;cursor:wait}.btn.secondary{background:var(--panel);color:var(--text);border:1px solid var(--line)}
+.result{margin-top:14px;border-radius:13px;padding:13px 15px;font-weight:700;display:none}
+.result.bad{display:block;background:rgba(248,113,113,.12);border:1px solid #7f1d1d;color:#fecaca}
+.result.good{display:block;background:rgba(52,211,153,.12);border:1px solid #065f46;color:#a7f3d0}
+.alert{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.alert:last-child{border-bottom:0}.alert b{font-size:14px}.alert small{display:block;color:var(--muted);margin-top:2px}
+.conf{background:#7f1d1d;color:#fecaca;border-radius:999px;padding:4px 9px;font-weight:900;font-size:12px;white-space:nowrap}
+.chart{display:grid;gap:11px;margin-top:6px}.bar-row{display:grid;grid-template-columns:118px 1fr 28px;gap:10px;align-items:center;font-size:13px;color:var(--muted)}
+.track{height:11px;background:#0a1322;border-radius:999px;overflow:hidden}.fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--amber),#ea580c);transition:width .6s}
+.history{margin-top:16px}.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.tools input,.tools select{background:#0a1322;border:1px solid var(--line);color:var(--text);border-radius:11px;padding:11px 13px;font:inherit}
+.tools input{flex:1;min-width:190px}
+table{width:100%;border-collapse:collapse;font-size:14px}th{color:var(--muted);text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.07em;padding:10px;border-bottom:1px solid var(--line)}
+td{padding:11px 10px;border-bottom:1px solid rgba(31,45,71,.65)}tr:hover td{background:rgba(56,189,248,.04)}
+.tag{color:#fca5a5;font-weight:800}.empty{color:var(--muted);padding:18px 10px}
+footer{color:var(--muted);font-size:13px;margin-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:1020px){.layout{grid-template-columns:1fr}aside{position:static;height:auto}nav{grid-template-columns:repeat(4,1fr)}.side-card{display:none}.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+@media(max-width:560px){main{padding:18px 14px}.kpis{grid-template-columns:1fr 1fr}nav{grid-template-columns:repeat(2,1fr)}h1{font-size:24px}th:nth-child(1),td:nth-child(1){display:none}}
 </style>
 </head>
 <body>
-<header><h1>SafeWork <span>AI</span></h1><p>Construction worker PPE safety monitoring</p></header>
-<main>
-  <section class="card">
-    <h2>Check an image</h2>
-    <input type="file" id="image" accept="image/*">
-    <button onclick="detect()">Run detection</button>
-    <div id="result"></div>
+<div class="layout">
+<aside>
+  <div class="logo"><div class="logo-mark">🦺</div><div><b>SafeWork <span>AI</span></b><small>Safety Command Centre</small></div></div>
+  <nav>
+    <a class="active" href="#overview">▦ Overview</a>
+    <a href="#inspect">◎ Inspection</a>
+    <a href="#alerts">⚠ Live alerts</a>
+    <a href="#history">☰ Violation history</a>
+  </nav>
+  <div class="side-card"><span class="dot"></span><b id="modelStatus">Checking model…</b><br><br>
+  YOLO11s fine-tuned · 10 PPE classes<br>mAP@50 <b>0.8007</b> · Precision <b>0.8999</b></div>
+</aside>
+<main id="overview">
+  <div class="topbar">
+    <div><h1>Safety Command Centre</h1><div class="subtitle">Construction worker PPE monitoring · Camera 01 · Main Gate</div></div>
+    <div class="live"><span class="badge live-on"><i></i>LIVE MONITORING</span><span class="badge" id="clock">--:--:--</span></div>
+  </div>
+
+  <section class="kpis">
+    <div class="kpi red"><small>Missing hard hat</small><b id="kHardhat">0</b><span>recorded violations</span></div>
+    <div class="kpi"><small>Missing safety vest</small><b id="kVest">0</b><span>recorded violations</span></div>
+    <div class="kpi blue"><small>Missing mask</small><b id="kMask">0</b><span>recorded violations</span></div>
+    <div class="kpi green"><small>Total violations</small><b id="kTotal">0</b><span>saved in local database</span></div>
   </section>
-  <section class="stats" id="stats"></section>
-  <section class="card">
-    <h2>Recent violations</h2>
-    <table><thead><tr><th>Time (UTC)</th><th>Violation</th><th>Confidence</th><th>Source</th></tr></thead>
-    <tbody id="history"></tbody></table>
+
+  <div class="grid">
+    <section class="card" id="inspect">
+      <h2>Inspection workspace</h2>
+      <p>Upload a site photo. SafeWork AI detects workers and PPE, records violations and saves evidence.</p>
+      <div class="drop" id="drop">
+        <div style="font-size:34px">⬆</div>
+        <div><label for="image">Choose an image</label> or drag and drop it here</div>
+        <div style="color:var(--muted);font-size:13px;margin-top:5px" id="fileName">JPG or PNG · construction site photo</div>
+        <input type="file" id="image" accept="image/*">
+      </div>
+      <div class="preview" id="preview"><img id="previewImg" alt="Detection evidence"></div>
+      <div class="result" id="result"></div>
+      <button class="btn" id="detectBtn" onclick="detect()">Run detection</button>
+    </section>
+
+    <div style="display:grid;gap:16px">
+      <section class="card" id="alerts">
+        <h2>Live alerts</h2><p>Most recent PPE violations.</p>
+        <div id="alertList"><div class="empty">No alerts yet. Run a detection.</div></div>
+      </section>
+      <section class="card">
+        <h2>Violations by type</h2><p>Where safety attention is needed most.</p>
+        <div class="chart" id="chart"></div>
+      </section>
+    </div>
+  </div>
+
+  <section class="card history" id="history">
+    <h2>Violation history</h2>
+    <p>Complete record saved locally in <b>data/safework.db</b>, with evidence images in <b>data/evidence/</b>.</p>
+    <div class="tools">
+      <input id="search" placeholder="Search source image or violation…" oninput="renderHistory()">
+      <select id="filter" onchange="renderHistory()">
+        <option value="">All violation types</option>
+        <option value="missing_hardhat">Missing hard hat</option>
+        <option value="missing_safety_vest">Missing safety vest</option>
+        <option value="missing_mask">Missing mask</option>
+      </select>
+      <button class="btn secondary" style="width:auto;margin:0" onclick="exportCsv()">Export CSV</button>
+    </div>
+    <table><thead><tr><th>Time (UTC)</th><th>Violation</th><th>Confidence</th><th>Source</th><th>Evidence</th></tr></thead>
+    <tbody id="historyBody"></tbody></table>
   </section>
+
+  <footer><span>SafeWork AI · AIC341 · Abdul Basit</span><span>Dataset: Construction Site Safety (CC BY 4.0)</span></footer>
 </main>
+</div>
 <script>
-async function refresh() {
-  const stats = await (await fetch('/api/stats')).json();
-  const labels = {missing_hardhat:'Missing hard hat', missing_safety_vest:'Missing safety vest', missing_mask:'Missing mask'};
-  document.getElementById('stats').innerHTML = Object.keys(labels).map(k =>
-    `<div class="card stat"><b>${stats.counts_by_type[k] || 0}</b>${labels[k]}</div>`).join('');
-  const data = await (await fetch('/api/violations')).json();
-  document.getElementById('history').innerHTML = data.violations.map(v =>
-    `<tr><td>${v.created_at}</td><td class="alert">${labels[v.type] || v.type}</td><td>${(v.confidence*100).toFixed(1)}%</td><td>${v.source}</td></tr>`).join('')
-    || '<tr><td colspan="4">No violations recorded yet.</td></tr>';
+const labels={missing_hardhat:'Missing hard hat',missing_safety_vest:'Missing safety vest',missing_mask:'Missing mask'};
+let violations=[];
+const $=id=>document.getElementById(id);
+setInterval(()=>{$('clock').textContent=new Date().toLocaleTimeString()},1000);
+const drop=$('drop'),input=$('image');
+['dragover','dragenter'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.add('drag')}));
+['dragleave','drop'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.remove('drag')}));
+drop.addEventListener('drop',ev=>{if(ev.dataTransfer.files.length){input.files=ev.dataTransfer.files;showFile()}});
+input.addEventListener('change',showFile);
+function showFile(){if(input.files.length){$('fileName').textContent=input.files[0].name;
+  $('previewImg').src=URL.createObjectURL(input.files[0]);$('preview').style.display='block';}}
+async function refresh(){
+  const health=await(await fetch('/api/health')).json();
+  $('modelStatus').textContent=health.weights_ready?'Model ready':'Model weights missing';
+  const stats=await(await fetch('/api/stats')).json();
+  const c=stats.counts_by_type;
+  $('kHardhat').textContent=c.missing_hardhat||0;$('kVest').textContent=c.missing_safety_vest||0;
+  $('kMask').textContent=c.missing_mask||0;
+  $('kTotal').textContent=Object.values(c).reduce((a,b)=>a+b,0);
+  const max=Math.max(1,...Object.values(c));
+  $('chart').innerHTML=Object.keys(labels).map(k=>`<div class="bar-row"><span>${labels[k]}</span><div class="track"><div class="fill" style="width:${(c[k]||0)/max*100}%"></div></div><b>${c[k]||0}</b></div>`).join('');
+  const data=await(await fetch('/api/violations?limit=200')).json();
+  violations=data.violations;renderAlerts();renderHistory();
 }
-async function detect() {
-  const input = document.getElementById('image');
-  if (!input.files.length) return;
-  const form = new FormData(); form.append('file', input.files[0]);
-  const result = document.getElementById('result');
-  result.textContent = 'Detecting...';
-  const response = await fetch('/api/detect', {method:'POST', body:form});
-  const data = await response.json();
-  if (!response.ok) { result.innerHTML = `<p class="alert">${data.detail}</p>`; return; }
-  result.innerHTML = data.violations.length
-    ? `<p class="alert">${data.violations.length} violation(s) found and recorded.</p>` +
-      (data.evidence ? `<img class="evidence" src="/api/evidence/${data.evidence}">` : '')
-    : '<p class="ok">No PPE violations found.</p>';
-  refresh();
+function renderAlerts(){
+  $('alertList').innerHTML=violations.slice(0,5).map(v=>`<div class="alert"><div><b>${labels[v.type]||v.type}</b><small>${new Date(v.created_at).toLocaleString()} · ${v.source}</small></div><span class="conf">${(v.confidence*100).toFixed(1)}%</span></div>`).join('')
+  ||'<div class="empty">No alerts yet. Run a detection.</div>';
+}
+function renderHistory(){
+  const q=$('search').value.toLowerCase(),f=$('filter').value;
+  const rows=violations.filter(v=>(!f||v.type===f)&&(!q||(labels[v.type]+' '+v.source).toLowerCase().includes(q)));
+  $('historyBody').innerHTML=rows.map(v=>`<tr><td>${new Date(v.created_at).toLocaleString()}</td><td class="tag">${labels[v.type]||v.type}</td><td>${(v.confidence*100).toFixed(1)}%</td><td>${v.source}</td><td>${v.evidence?`<a style="color:var(--blue);font-weight:700" href="/api/evidence/${v.evidence}" target="_blank">View</a>`:'-'}</td></tr>`).join('')
+  ||'<tr><td colspan="5" class="empty">No matching violations recorded.</td></tr>';
+}
+function exportCsv(){
+  const csv='time,type,confidence,source,evidence\n'+violations.map(v=>[v.created_at,v.type,v.confidence,v.source,v.evidence||''].join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='safework-violations.csv';a.click();
+}
+async function detect(){
+  if(!input.files.length){alert('Choose an image first.');return}
+  const btn=$('detectBtn');btn.disabled=true;btn.textContent='Detecting…';
+  const form=new FormData();form.append('file',input.files[0]);
+  try{
+    const response=await fetch('/api/detect',{method:'POST',body:form});
+    const data=await response.json();const box=$('result');
+    if(!response.ok){box.className='result bad';box.textContent=data.detail;return}
+    if(data.violations.length){
+      box.className='result bad';
+      box.textContent=`⚠ ${data.violations.length} violation(s) found and recorded: `+data.violations.map(v=>labels[v.type]).join(', ');
+      if(data.evidence){$('previewImg').src='/api/evidence/'+data.evidence;$('preview').style.display='block';}
+    }else{box.className='result good';box.textContent=`✓ No PPE violations found. ${data.detections.length} object(s) detected.`;}
+    await refresh();
+  }finally{btn.disabled=false;btn.textContent='Run detection';}
 }
 refresh();
 </script>
