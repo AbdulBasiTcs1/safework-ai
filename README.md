@@ -9,6 +9,15 @@ supports danger-zone monitoring, and records violations for a safety dashboard.
 Built for Introduction to Computer Vision (AIC341) at COMSATS University
 Islamabad, Attock Campus, and designed as a portfolio-grade, FYP-style system.
 
+## Demo
+
+Watch the 83 second demo video with voiceover and captions:
+[safework-ai-demo.mp4](docs/demo/safework-ai-demo.mp4). A matching subtitle
+file is available at
+[safework-ai-demo.srt](docs/demo/safework-ai-demo.srt). The demo uploads a
+real site photo to the live dashboard and shows 12 detections with
+6 violations: 3 missing safety vests and 3 missing masks.
+
 ## Problem
 
 Manual safety monitoring on construction sites and in factories is slow and
