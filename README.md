@@ -11,12 +11,32 @@ Islamabad, Attock Campus, and designed as a portfolio-grade, FYP-style system.
 
 ## Demo
 
-Watch the 83 second demo video with voiceover and captions:
-[safework-ai-demo.mp4](docs/demo/safework-ai-demo.mp4). A matching subtitle
-file is available at
-[safework-ai-demo.srt](docs/demo/safework-ai-demo.srt). The demo uploads a
-real site photo to the live dashboard and shows 12 detections with
-6 violations: 3 missing safety vests and 3 missing masks.
+[![SafeWork AI dashboard showing 12 detections and 6 PPE violations](docs/demo/dashboard-result.jpg)](https://github.com/AbdulBasiTcs1/safework-ai/blob/main/docs/demo/safework-ai-demo.mp4)
+
+**Watch the demo video:** https://github.com/AbdulBasiTcs1/safework-ai/blob/main/docs/demo/safework-ai-demo.mp4
+
+The 83 second demo includes voiceover and captions. It uploads a real site
+photo to the live dashboard and shows 12 detections with 6 violations:
+3 missing safety vests and 3 missing masks. A matching subtitle file is
+available at [safework-ai-demo.srt](docs/demo/safework-ai-demo.srt).
+
+Repository: https://github.com/AbdulBasiTcs1/safework-ai
+
+## Screenshots
+
+### Detection result and compliance dashboard
+
+![SafeWork AI detection result, compliance score and live alerts](docs/demo/dashboard-result.jpg)
+
+### Violation history and live alerts
+
+![SafeWork AI violation history with 6 open violations and live alerts](docs/demo/violation-history.jpg)
+
+### Annotated model outputs
+
+| Demo output 1 | Demo output 2 |
+| --- | --- |
+| ![Annotated PPE detection demo output 1](results/demo/demo-1.jpg) | ![Annotated PPE detection demo output 2](results/demo/demo-2.jpg) |
 
 ## Problem
 
