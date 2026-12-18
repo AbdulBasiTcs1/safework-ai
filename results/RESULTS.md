@@ -36,6 +36,6 @@ of training photos were kept out of the test set.
 ## Artefacts
 
 Training produced `best.pt` plus curves and a confusion matrix, packaged as
-`safework-results.zip` (about 61 MB). Place `best.pt` in the `models/` folder
-before running the dashboard. Annotated demo outputs generated with those
-weights are in `results/demo/`.
+`safework-results.zip` (about 61 MB). Weights are published in GitHub Release v1.0.0:
+https://github.com/AbdulBasiTcs1/safework-ai/releases/tag/v1.0.0
+Annotated demo outputs generated with those weights are in `results/demo/`.

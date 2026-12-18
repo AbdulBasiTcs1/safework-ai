@@ -1,6 +1,7 @@
-# SafeWork AI: Project Report
+# SafeWork AI: Project Report Material
 
-Owner: Ahmed
+Introduction to Computer Vision (AIC341), COMSATS University Islamabad,
+Attock Campus. Author: Abdul Basit (CIIT/SP24-BCS-033/ATK).
 
 ## Abstract
 

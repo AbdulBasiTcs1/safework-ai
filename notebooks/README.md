@@ -7,5 +7,5 @@ fine-tunes pretrained YOLO11s for 60 epochs, evaluates on the untouched test
 split, and downloads `safework-results.zip` with the trained weights, curves
 and confusion matrix.
 
-Upload `train_safework_colab.ipynb` to Google Colab, or open it from the
-repository copy provided by Ahmed.
+Open in Colab:
+https://colab.research.google.com/github/AbdulBasiTcs1/safework-ai/blob/main/notebooks/train_safework_colab.ipynb

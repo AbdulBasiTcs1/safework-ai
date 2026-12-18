@@ -1,6 +1,4 @@
-# SafeWork AI: Frequently Asked Questions
-
-Owner: Ahmed
+# SafeWork AI: Viva Questions in Simple Words
 
 **What is SafeWork AI?**
 A system that watches construction site images and video, detects workers and

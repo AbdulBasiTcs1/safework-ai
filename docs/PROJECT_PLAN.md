@@ -3,8 +3,8 @@
 ## Objective
 
 Build a complete Computer Vision system that monitors PPE compliance in real
-time and presents violations through a dashboard, to a professional
-client handover standard, within a limited timeframe.
+time and presents violations through a dashboard, to FYP and portfolio
+standard, within a limited timeframe.
 
 ## Constraints
 
@@ -13,7 +13,7 @@ client handover standard, within a limited timeframe.
   Roboflow Universe, CC BY 4.0).
 - Work is fine-tuning plus system building, not training from scratch and not
   collecting a new dataset.
-- Every phase is committed step by step so the build history stays clear.
+- Every phase is committed step by step to GitHub under AbdulBasiTcs1.
 
 ## Phases
 
@@ -49,7 +49,7 @@ screenshots, counts by type and time, and exportable reports.
 
 ### Phase 7: Evaluation and presentation
 Final metrics, confusion analysis, failure cases (small helmets, occlusion,
-poor light), limitations, report and client handover documentation.
+poor light), limitations, demo video, report and portfolio write-up.
 
 ## Evaluation rules
 

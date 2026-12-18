@@ -1,0 +1,136 @@
+1
+00:00:00,350 --> 00:00:01,960
+On a construction site,
+
+2
+00:00:01,960 --> 00:00:04,340
+one missed hard hat, vest, or mask
+
+3
+00:00:04,340 --> 00:00:06,510
+can turn into a serious injury.
+
+4
+00:00:07,040 --> 00:00:08,327
+SafeWork AI watches
+
+5
+00:00:08,327 --> 00:00:10,360
+for those risks automatically.
+
+6
+00:00:10,810 --> 00:00:13,061
+I built this computer vision system
+
+7
+00:00:13,061 --> 00:00:14,154
+to detect workers
+
+8
+00:00:14,154 --> 00:00:15,698
+and protective equipment
+
+9
+00:00:15,698 --> 00:00:18,270
+in site photos, video, and webcam feeds.
+
+10
+00:00:18,760 --> 00:00:20,250
+Here is the live dashboard.
+
+11
+00:00:20,690 --> 00:00:22,767
+I upload a real site photo,
+
+12
+00:00:22,767 --> 00:00:25,228
+and the fine-tuned YOLO11s model
+
+13
+00:00:25,228 --> 00:00:27,690
+scans every worker in the frame.
+
+14
+00:00:28,110 --> 00:00:30,453
+In seconds, it draws each detection,
+
+15
+00:00:30,453 --> 00:00:32,730
+flags missing protective equipment,
+
+16
+00:00:32,730 --> 00:00:34,227
+and updates the alerts,
+
+17
+00:00:34,227 --> 00:00:36,830
+compliance score, and violation history.
+
+18
+00:00:37,450 --> 00:00:40,163
+This photo produced 12 detections
+
+19
+00:00:40,163 --> 00:00:41,560
+and 6 violations:
+
+20
+00:00:41,560 --> 00:00:43,369
+3 missing safety vests
+
+21
+00:00:43,369 --> 00:00:45,013
+and 3 missing masks,
+
+22
+00:00:45,013 --> 00:00:47,150
+with no missing hard hats.
+
+23
+00:00:47,790 --> 00:00:50,160
+The model was trained on
+
+24
+00:00:50,160 --> 00:00:52,332
+2,801 annotated images
+
+25
+00:00:52,332 --> 00:00:54,110
+across 10 classes.
+
+26
+00:00:54,680 --> 00:00:58,493
+On an untouched test split
+
+27
+00:00:58,493 --> 00:01:00,547
+of 414 images,
+
+28
+00:01:00,547 --> 00:01:05,240
+it reached a precision of 0.8999
+
+29
+00:01:05,240 --> 00:01:08,760
+and an mAP@50 of 0.8007.
+
+30
+00:01:09,360 --> 00:01:11,735
+SafeWork AI turns passive cameras
+
+31
+00:01:11,735 --> 00:01:13,750
+into an active safety check.
+
+32
+00:01:14,280 --> 00:01:16,844
+Explore the project on GitHub,
+
+33
+00:01:16,844 --> 00:01:18,810
+and see more of my work
+
+34
+00:01:18,810 --> 00:01:20,520
+at abdulbasitdev.me.
+
